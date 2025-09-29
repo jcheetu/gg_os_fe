@@ -1,0 +1,170 @@
+<!-- Store Header -->
+<section class="store-header">
+    <div class="container">
+        <a href="index.html" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to Stores
+        </a>
+        <div class="store-info" id="storeInfo">
+            <!-- Store information will be loaded here -->
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section">
+    <div class="container">
+        <div class="category-filter" id="categoryFilter">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here -->
+        </div>
+    </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <h3>Shopping Cart</h3>
+        <button class="cart-close" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-content" id="cartContent">
+        <div class="cart-empty">
+            <div class="empty-icon">🛒</div>
+            <p>Your cart is empty</p>
+            <button onclick="closeCart()">Continue Shopping</button>
+        </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display: none;">
+        <div class="cart-total">
+            <span>Total: ₹<span id="cartTotal">0</span></span>
+        </div>
+        <button class="checkout-btn" onclick="goToCheckout()">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- Scripts -->
+<script src="js/data.js"></script>
+<!-- <script src="js/cart.js"></script> -->
+<script>
+    // Store page specific functionality
+    let currentStore = null;
+    let currentProducts = [];
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const urlParams = new URLSearchParams(window.location.search);
+        const storeId = urlParams.get('store');
+
+        if (storeId) {
+            loadStore(storeId);
+        } else {
+            window.location.href = 'index.html';
+        }
+
+        updateCartCount();
+    });
+
+    function loadStore(storeId) {
+        currentStore = storesData.find(store => store.id === storeId);
+        currentProducts = productsData[storeId] || [];
+
+        if (!currentStore) {
+            window.location.href = 'index.html';
+            return;
+        }
+
+        // Update page title
+        document.title = `${currentStore.name} - PieBA Stores`;
+
+        // Load store info
+        loadStoreInfo();
+
+        // Load category filter
+        loadCategoryFilter();
+
+        // Load products
+        loadProducts();
+    }
+
+    function loadStoreInfo() {
+        const storeInfo = document.getElementById('storeInfo');
+        storeInfo.innerHTML = `
+                <img src="${currentStore.image}" alt="${currentStore.name}" class="store-logo" />
+                <div class="store-details">
+                    <h1>${currentStore.name}</h1>
+                    <p style="margin-bottom: 12px; opacity: 0.9;">${currentStore.description}</p>
+                    <div class="store-meta">
+                        <div>⭐ ${currentStore.rating} rating</div>
+                        <div>🚚 ${currentStore.deliveryTime}</div>
+                        <div>🕒 Open now</div>
+                    </div>
+                </div>
+            `;
+    }
+
+    function loadCategoryFilter() {
+        const categories = [...new Set(currentProducts.map(product => product.category))];
+        const categoryFilter = document.getElementById('categoryFilter');
+
+        categoryFilter.innerHTML = `
+                <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+                ${categories.map(category =>
+            `<button class="filter-btn" onclick="filterProducts('${category}')">${category.charAt(0).toUpperCase() + category.slice(1)}</button>`
+        ).join('')}
+            `;
+    }
+
+    function loadProducts() {
+        const productsGrid = document.getElementById('productsGrid');
+        let filteredProducts = currentProducts;
+
+        if (currentFilter !== 'all') {
+            filteredProducts = currentProducts.filter(product => product.category === currentFilter);
+        }
+
+        productsGrid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-emoji">${product.emoji}</div>
+                    <div class="product-header">
+                        <div>
+                            <h3 class="product-name">${product.name}</h3>
+                            <div class="product-price">₹${product.price}/${product.unit}</div>
+                        </div>
+                    </div>
+                    <div class="product-stock">Stock: ${product.stock} units</div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${JSON.stringify(product).replace(/"/g, '&quot;')}, '${currentStore.id}')" ${product.stock === 0 ? 'disabled' : ''}>
+                        ${product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
+                    </button>
+                </div>
+            `).join('');
+    }
+
+    function filterProducts(category) {
+        currentFilter = category;
+
+        // Update active filter button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        // Load filtered products
+        loadProducts();
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+        const navLinks = document.querySelector('.nav-links');
+        navLinks.classList.toggle('mobile-open');
+    }
+</script>

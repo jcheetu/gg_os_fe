@@ -1,0 +1,94 @@
+<section>
+    <div class="dashboard-container">
+        <a href="index.html" class="back-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to Marketplace
+        </a>
+
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Store Owner Dashboard</h1>
+            <p class="dashboard-subtitle">Manage your orders, inventory, and grow your business</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number" id="totalOrders">28</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏰</div>
+                <div class="stat-number" id="pendingOrders">5</div>
+                <div class="stat-label">Pending Orders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-number" id="todayRevenue">₹3,450</div>
+                <div class="stat-label">Today's Revenue</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number" id="storeRating">4.8</div>
+                <div class="stat-label">Store Rating</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Orders Section -->
+            <div class="orders-section">
+                <div class="section-header">
+                    <h2 class="section-title">Recent Orders</h2>
+                    <div class="status-filter">
+                        <button class="filter-btn active" onclick="filterOrders('all')">All</button>
+                        <button class="filter-btn" onclick="filterOrders('new')">New</button>
+                        <button class="filter-btn" onclick="filterOrders('processing')">Processing</button>
+                        <button class="filter-btn" onclick="filterOrders('ready')">Ready</button>
+                    </div>
+                </div>
+
+                <div class="orders-list" id="ordersList">
+                    <!-- Orders will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3 class="section-title" style="margin-bottom: 20px;">Quick Actions</h3>
+
+                <div class="action-item" onclick="window.location.href='inventory.html'">
+                    <div class="action-icon">📊</div>
+                    <div class="action-text">Manage Inventory</div>
+                </div>
+
+                <div class="action-item" onclick="updateStoreHours()">
+                    <div class="action-icon">🕒</div>
+                    <div class="action-text">Update Store Hours</div>
+                </div>
+
+                <div class="action-item" onclick="viewAnalytics()">
+                    <div class="action-icon">📈</div>
+                    <div class="action-text">View Analytics</div>
+                </div>
+
+                <div class="action-item" onclick="managePromotions()">
+                    <div class="action-icon">🎯</div>
+                    <div class="action-text">Create Promotions</div>
+                </div>
+
+                <div class="action-item" onclick="customerSupport()">
+                    <div class="action-icon">💬</div>
+                    <div class="action-text">Customer Support</div>
+                </div>
+
+                <div class="action-item" onclick="storeSettings()">
+                    <div class="action-icon">⚙️</div>
+                    <div class="action-text">Store Settings</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

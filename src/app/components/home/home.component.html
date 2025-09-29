@@ -1,0 +1,152 @@
+<!-- Hero Section -->
+<section id="home" class="hero glass fade-in-up soft-focus">
+    <div class="hero-content">
+        <div class="hero-left">
+            <!-- Phone Illustration -->
+            <div class="phone-container">
+                <div class="phone-frame">
+                    <div class="phone-screen">
+                        <div class="app-grid">
+                            <div class="app-icon"><i class="fas fa-tshirt"></i></div>
+                            <div class="app-icon"><i class="fas fa-hat-cowboy"></i></div>
+                            <div class="app-icon"><i class="fas fa-female"></i></div>
+                            <div class="app-icon"><i class="fas fa-male"></i></div>
+                            <div class="app-icon"><i class="fas fa-shoe-prints"></i></div>
+                            <div class="app-icon"><i class="fas fa-glasses"></i></div>
+                            <div class="app-icon"><i class="fas fa-laptop"></i></div>
+                            <div class="app-icon"><i class="fas fa-gem"></i></div>
+                            <div class="app-icon"><i class="fas fa-shopping-cart"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Elements -->
+                <div class="floating-elements">
+                    <div class="floating-item discount-tag">
+                        <i class="fas fa-percent"></i>
+                    </div>
+                    <div class="floating-item credit-card">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="floating-item gift-box">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="floating-item coin coin-1"></div>
+                    <div class="floating-item coin coin-2"></div>
+                    <div class="floating-item coin coin-3"></div>
+                    <div class="sparkle sparkle-1">✨</div>
+                    <div class="sparkle sparkle-2">✨</div>
+                    <div class="sparkle sparkle-3">✨</div>
+                    <div class="sparkle sparkle-4">✨</div>
+                    <div class="sparkle sparkle-5">✨</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="sale-banner">
+                <span>NEED <span class="flip-text">{{currentWord}}</span> NOW ?</span>
+            </div>
+            <h2 class="hero-title">
+                YOUR LOCAL STORES<br>
+                <span class="season-text">DELIVERING QUICKLY</span>
+            </h2>
+            <a href="/#stores" class="shop-now-btn">
+                SHOP NOW
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Stores Section -->
+<section id="stores" class="stores-section glass fade-in-up soft-focus">
+    <div class="container">
+        <div class="section-header">
+            <h2>Featured Stores</h2>
+            <p>Shop from your favorite local businesses</p>
+        </div>
+
+        <div class="stores-grid" id="storesGrid">
+            <div *ngFor="let store of stores" class="store-card" (click)="goToStore(store)" style="animation-delay: 0s; opacity: 1; transform: translateY(0px); transition: 0.6s ease-out;">
+                <img src="{{store.logoImage}}"
+                     alt="{{ store.storeName }}"
+                     class="store-image">
+
+                <div class="store-content">
+                    <div class="store-header">
+                        <div>
+                            <h3 class="store-title">{{ store.storeName }}</h3>
+                            <div class="store-rating">
+                                <span>⭐</span>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="store-description">
+                        {{ store.productCategories.join(', ') }}
+                    </p>
+
+                    <div class="store-meta">
+                        <div class="store-delivery">
+                            <span>🚚</span>
+                            <span>15-30 min</span>
+                        </div>
+                        <div class="store-time">
+                            <span>🕒</span>
+                            <span>{{ store.isActive ? 'Open' : 'Closed' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bottom Section -->
+<section id="about" class="bottom-section glass fade-in-up soft-focus">
+    <div class="container">
+        <div class="bottom-content">
+            <div class="bottom-text">
+                <p class="bottom-subtitle">Create Stores Online</p>
+                <h2 class="bottom-title">
+                    From Local to Global<br>
+                    <span class="bottom-highlight"> <img src="./../assets/images/1.png" alt="Cart Icon"> Gets You Online.</span>
+                </h2>
+                <p class="bottom-description">
+                    Take your business online effortlessly with <strong>Pie Stores</strong>.
+                    From setting up your own digital store to managing inventory across leading
+                    marketplaces like <em>Amazon, Flipkart, and more</em>, we make online selling
+                    simple and stress-free. Grow your brand, reach more customers, and
+                    boost sales with expert support at every step.
+                </p>
+                <div class="bottom-actions">
+                    <a class="contact-button" href="https://pieba.in/#process-section" target="_blank">
+                        Get in Touch !
+                    </a>
+                    <a class="btn-secondary info-button" href="https://pieba.in" target="_blank">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="bottom-image">
+                <img src="./../assets/images/PiebaStores_Transparent_Logo.png" alt="PieStores" />
+                <div class="sparkle">✨</div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer>
+
+    <div>
+        <img src="./../assets/images/PieBA-logo-03.png" alt="PieBA Logo" style="height: 20px; vertical-align: middle; margin-right: 5px;">
+        <span>© 2024 PieBA. All rights reserved.</span>
+        <a target="_blank" href="https://www.linkedin.com/in/jyoti-cheetu-1b18a917/">
+            <img src="./../assets/images/why-choose.png" alt="jcheetu Logo" style="height: 20px; vertical-align: middle; margin-right: 5px;">
+        </a>
+    </div>
+
+</footer>
+
+<!-- Cart Overlay -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>

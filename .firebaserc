@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "gozoho-fc86f"
+  },
+  "targets": {
+    "gozoho-fc86f": {
+      "hosting": {
+        "stores": [
+          "stores-pieba-in"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

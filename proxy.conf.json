@@ -1,0 +1,12 @@
+// proxy.conf.json  "https://api.pieba.in",
+{
+  "/api": {
+  //  "target": "http://127.0.0.1:5001/gozoho-fc86f/us-central1/invent",
+    "target": "https://api.pieba.in",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

@@ -1,0 +1,60 @@
+.flip-text {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    min-width: 80px;
+    text-align: center;
+    color: #1a1a2e;
+    animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+    /* fade in */
+    50% {
+        opacity: 1;
+    }
+    /* visible */
+    80% {
+        opacity: 0;
+    }
+    /* fade out */
+    100% {
+        opacity: 0;
+    }
+}
+.bottom-highlight img{
+    height: 30px;
+}
+.contact-button {
+    padding: 15px 15px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #C049C8;
+    border: none;
+    border-radius: 25px;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 11;
+    font-family: "Antonio", sans-serif;
+}
+    .contact-button:hover {
+        background-color: #00D3CD;
+        box-shadow: 0 8px 16px rgba(255, 255, 255, 0.4), 0 8px 16px rgba(0, 0, 0, 0.6); /* More visible shadow on hover */
+        transform: translateY(-4px); /* Button rises a little on hover */
+        cursor: pointer;
+        color: #fff;
+    }
+.info-button {
+    text-decoration : none;
+    z-index: 11;
+}
